@@ -1,0 +1,10 @@
+# Aset dokumentasi skripsi (tidak ikut diunggah ke repo aplikasi)
+bab4_assets/
+BAB_IV_SPK_SAW_SGM.docx
+~$*.docx
+
+# File sistem OS & editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

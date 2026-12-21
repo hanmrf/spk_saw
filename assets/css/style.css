@@ -1,0 +1,612 @@
+/* ============================================================================
+ * Enterprise Corporate Minimalist Stylesheet
+ * SPK Best Employee Metode SAW — PT. SOLUSI GLOBAL MANAJEMEN
+ * Palet 90/8/2: Canvas #F8FAFC | Surface #FFFFFF | Border #E2E8F0 | Navy #0F2942
+ * ============================================================================ */
+
+:root {
+    --sgm-canvas: #F8FAFC;
+    --sgm-surface: #FFFFFF;
+    --sgm-surface-subtle: #F1F5F9;
+    --sgm-border: #E2E8F0;
+    --sgm-border-strong: #CBD5E1;
+    --sgm-text: #0F172A;
+    --sgm-text-secondary: #475569;
+    --sgm-muted: #64748B;
+    --sgm-navy: #0F2942;
+    --sgm-navy-hover: #1E3A5F;
+    --sgm-benefit: #047857;
+    --sgm-benefit-bg: #ECFDF5;
+    --sgm-benefit-border: #A7F3D0;
+    --sgm-cost: #B91C1C;
+    --sgm-cost-bg: #FEF2F2;
+    --sgm-cost-border: #FECACA;
+    --sgm-gold: #B45309;
+    --sgm-gold-bg: #FFFBEB;
+    --sgm-gold-border: #FDE68A;
+    --sgm-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --sidebar-width: 256px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--sgm-canvas);
+    color: var(--sgm-text);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Tabular Numbers & Monospace Identifiers */
+.tabular-nums,
+.kpi-value,
+.matrix-num,
+.bobot-input {
+    font-variant-numeric: tabular-nums;
+}
+
+.id-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #334155;
+    letter-spacing: 0.01em;
+}
+
+/* Brand Monogram */
+.sgm-monogram {
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    background-color: var(--sgm-navy);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+}
+
+.sgm-monogram-lg {
+    width: 42px;
+    height: 42px;
+    font-size: 0.9rem;
+}
+
+/* Light Enterprise Sidebar */
+.sgm-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sgm-sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--sgm-surface);
+    border-right: 1px solid var(--sgm-border);
+    color: var(--sgm-text-secondary);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1040;
+    transition: transform 0.2s ease;
+}
+
+.sgm-brand {
+    height: 60px;
+    padding: 0 1.15rem;
+    border-bottom: 1px solid var(--sgm-border);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+}
+
+.sgm-nav {
+    padding: 0.85rem 0.65rem;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.sgm-nav-section {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sgm-muted);
+    padding: 0.85rem 0.75rem 0.35rem;
+}
+
+.sgm-nav-section:first-child {
+    padding-top: 0.25rem;
+}
+
+.sgm-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.52rem 0.75rem;
+    margin-bottom: 0.15rem;
+    color: var(--sgm-text-secondary);
+    text-decoration: none;
+    border-radius: 6px;
+    border-left: 3px solid transparent;
+    font-weight: 500;
+    font-size: 0.845rem;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.sgm-nav-link i {
+    font-size: 15px;
+    width: 18px;
+    text-align: center;
+    color: var(--sgm-muted);
+    flex-shrink: 0;
+}
+
+.sgm-nav-link:hover {
+    background-color: var(--sgm-canvas);
+    color: var(--sgm-text);
+}
+
+.sgm-nav-link:hover i {
+    color: var(--sgm-text-secondary);
+}
+
+.sgm-nav-link.active {
+    background-color: var(--sgm-surface-subtle);
+    color: var(--sgm-navy);
+    border-left: 3px solid var(--sgm-navy);
+    border-top-left-radius: 2px;
+    border-bottom-left-radius: 2px;
+    font-weight: 600;
+}
+
+.sgm-nav-link.active i {
+    color: var(--sgm-navy);
+}
+
+.sgm-sidebar-footer {
+    padding: 0.8rem 1.1rem;
+    border-top: 1px solid var(--sgm-border);
+    background-color: var(--sgm-canvas);
+    font-size: 0.75rem;
+    color: var(--sgm-muted);
+}
+
+/* Main Content & Compact 60px Topbar */
+.sgm-main {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sgm-topbar {
+    height: 60px;
+    background-color: var(--sgm-surface);
+    border-bottom: 1px solid var(--sgm-border);
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.sgm-role-pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--sgm-text-secondary);
+    background-color: var(--sgm-canvas);
+    border: 1px solid var(--sgm-border);
+    border-radius: 4px;
+    padding: 0.1rem 0.45rem;
+    line-height: 1.4;
+}
+
+.sgm-content {
+    padding: 1.5rem;
+    flex: 1;
+}
+
+.sgm-footer {
+    padding: 0.85rem 1.5rem;
+    background-color: var(--sgm-surface);
+    border-top: 1px solid var(--sgm-border);
+    font-size: 0.78rem;
+    color: var(--sgm-muted);
+}
+
+/* Enterprise Cards & KPI Cards */
+.card-corporate {
+    background-color: var(--sgm-surface);
+    border: 1px solid var(--sgm-border);
+    border-radius: 8px;
+    box-shadow: var(--sgm-shadow);
+}
+
+.card-corporate > .card-header {
+    background-color: var(--sgm-surface);
+    border-bottom: 1px solid var(--sgm-border);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.card-corporate > .card-footer {
+    background-color: var(--sgm-surface);
+    border-top: 1px solid var(--sgm-border);
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.kpi-card {
+    background-color: var(--sgm-surface);
+    border: 1px solid var(--sgm-border);
+    border-radius: 8px;
+    padding: 1.15rem 1.25rem;
+    box-shadow: var(--sgm-shadow);
+}
+
+.kpi-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--sgm-muted);
+    margin-bottom: 0.45rem;
+}
+
+.kpi-value {
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--sgm-text);
+    line-height: 1.2;
+}
+
+.kpi-meta {
+    font-size: 0.78rem;
+    color: var(--sgm-muted);
+    margin-top: 0.4rem;
+}
+
+.decision-banner {
+    background-color: var(--sgm-surface);
+    border: 1px solid var(--sgm-border);
+    border-left: 3px solid var(--sgm-navy);
+    border-radius: 8px;
+    box-shadow: var(--sgm-shadow);
+}
+
+/* Typography & Semantic Text */
+.text-navy {
+    color: var(--sgm-text) !important;
+}
+
+.text-brand {
+    color: var(--sgm-navy) !important;
+}
+
+.text-benefit {
+    color: var(--sgm-benefit) !important;
+}
+
+.text-cost {
+    color: var(--sgm-cost) !important;
+}
+
+.text-gold {
+    color: var(--sgm-gold) !important;
+}
+
+/* Buttons & Form Controls */
+.btn,
+.form-control,
+.form-select,
+.input-group-text {
+    border-radius: 6px;
+}
+
+.form-control,
+.form-select {
+    border-color: var(--sgm-border-strong);
+    color: var(--sgm-text);
+    font-size: 0.875rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--sgm-navy);
+    box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.1);
+}
+
+/* Mencegah ikon panah ganda bawaan browser pada elemen <select> Bootstrap 5 */
+select.form-select {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    background-repeat: no-repeat;
+    background-position: right 0.65rem center;
+    background-size: 14px 10px;
+    padding-right: 2.1rem;
+    white-space: nowrap;
+}
+
+select.form-select::picker-icon {
+    display: none !important;
+}
+
+select.form-select::-ms-expand {
+    display: none;
+}
+
+div.dataTables_wrapper div.dataTables_length select.form-select {
+    min-width: 68px;
+    padding-right: 1.85rem;
+}
+
+table select.form-select-sm {
+    min-width: 108px;
+}
+
+.btn-navy {
+    background-color: var(--sgm-navy);
+    border: 1px solid var(--sgm-navy);
+    color: #FFFFFF;
+    font-weight: 500;
+}
+
+.btn-navy:hover,
+.btn-navy:focus {
+    background-color: var(--sgm-navy-hover);
+    border-color: var(--sgm-navy-hover);
+    color: #FFFFFF;
+}
+
+.btn-navy:disabled {
+    background-color: #94A3B8;
+    border-color: #94A3B8;
+    color: #FFFFFF;
+}
+
+.btn-emerald {
+    background-color: var(--sgm-navy);
+    border: 1px solid var(--sgm-navy);
+    color: #FFFFFF;
+    font-weight: 500;
+}
+
+.btn-emerald:hover,
+.btn-emerald:focus {
+    background-color: var(--sgm-navy-hover);
+    border-color: var(--sgm-navy-hover);
+    color: #FFFFFF;
+}
+
+.btn-outline-enterprise {
+    background-color: var(--sgm-surface);
+    border: 1px solid var(--sgm-border-strong);
+    color: var(--sgm-text);
+    font-weight: 500;
+}
+
+.btn-outline-enterprise:hover,
+.btn-outline-enterprise:focus {
+    background-color: var(--sgm-canvas);
+    border-color: #94A3B8;
+    color: var(--sgm-navy);
+}
+
+.btn-ghost-danger {
+    background-color: transparent;
+    border: 1px solid var(--sgm-border);
+    color: var(--sgm-text-secondary);
+    font-weight: 500;
+}
+
+.btn-ghost-danger:hover,
+.btn-ghost-danger:focus {
+    background-color: var(--sgm-cost-bg);
+    border-color: var(--sgm-cost-border);
+    color: var(--sgm-cost);
+}
+
+/* Measured Semantic Pills (Only Meaningful Data Statuses) */
+.badge-benefit {
+    background-color: var(--sgm-benefit-bg);
+    color: var(--sgm-benefit);
+    border: 1px solid var(--sgm-benefit-border);
+    font-weight: 600;
+    font-size: 0.72rem;
+}
+
+.badge-cost {
+    background-color: var(--sgm-cost-bg);
+    color: var(--sgm-cost);
+    border: 1px solid var(--sgm-cost-border);
+    font-weight: 600;
+    font-size: 0.72rem;
+}
+
+.badge-best-employee {
+    background-color: var(--sgm-gold-bg);
+    color: var(--sgm-gold);
+    border: 1px solid var(--sgm-gold-border);
+    font-weight: 600;
+    font-size: 0.74rem;
+    padding: 0.25rem 0.55rem;
+}
+
+.row-best-employee > td {
+    background-color: var(--sgm-gold-bg) !important;
+}
+
+/* Enterprise Corporate Tables */
+.table-corporate {
+    border-color: var(--sgm-border);
+    color: var(--sgm-text);
+}
+
+.table-corporate thead th {
+    background-color: var(--sgm-canvas);
+    color: var(--sgm-text-secondary);
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--sgm-border);
+    border-top: none;
+    white-space: nowrap;
+    padding: 0.65rem 0.75rem;
+}
+
+.table-corporate tbody td {
+    border-color: var(--sgm-border);
+    padding: 0.6rem 0.75rem;
+    vertical-align: middle;
+}
+
+.table-corporate tbody tr:hover > td {
+    background-color: #F8FAFC;
+}
+
+.table-matrix td,
+.table-matrix th {
+    font-size: 0.8125rem;
+    padding: 0.45rem 0.55rem;
+    vertical-align: middle;
+}
+
+.matrix-num {
+    text-align: right;
+}
+
+/* Underline Tabs */
+.nav-tabs-corporate {
+    border-bottom: none;
+    gap: 0.25rem;
+}
+
+.nav-tabs-corporate .nav-link {
+    color: var(--sgm-muted);
+    font-weight: 500;
+    font-size: 0.845rem;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    padding: 0.75rem 1rem;
+    margin-bottom: -1px;
+    background: transparent;
+}
+
+.nav-tabs-corporate .nav-link:hover {
+    color: var(--sgm-text);
+    border-bottom-color: var(--sgm-border-strong);
+}
+
+.nav-tabs-corporate .nav-link.active {
+    color: var(--sgm-navy);
+    background-color: transparent;
+    border-bottom: 2px solid var(--sgm-navy);
+    font-weight: 600;
+}
+
+/* Modals */
+.modal-content {
+    border: 1px solid var(--sgm-border);
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.1);
+}
+
+.modal-header {
+    background-color: var(--sgm-surface);
+    border-bottom: 1px solid var(--sgm-border);
+    color: var(--sgm-text);
+    padding: 1rem 1.25rem;
+}
+
+.modal-footer {
+    background-color: var(--sgm-canvas);
+    border-top: 1px solid var(--sgm-border);
+    padding: 0.75rem 1.25rem;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 8px;
+    font-size: 0.855rem;
+}
+
+/* DataTables Pagination Tuning */
+.page-item.active .page-link {
+    background-color: var(--sgm-navy);
+    border-color: var(--sgm-navy);
+}
+
+.page-link {
+    color: var(--sgm-text-secondary);
+    border-color: var(--sgm-border);
+    font-size: 0.825rem;
+}
+
+.page-link:hover {
+    color: var(--sgm-navy);
+    background-color: var(--sgm-canvas);
+}
+
+/* Centered Minimalist Login Page */
+.login-page {
+    background-color: var(--sgm-canvas);
+    min-height: 100vh;
+}
+
+.login-card {
+    background-color: var(--sgm-surface);
+    border: 1px solid var(--sgm-border);
+    border-radius: 8px;
+    box-shadow: var(--sgm-shadow);
+    width: 100%;
+    max-width: 420px;
+}
+
+/* Responsive Sidebar Drawer */
+.sgm-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.35);
+    z-index: 1035;
+}
+
+@media (max-width: 991.98px) {
+    .sgm-sidebar {
+        transform: translateX(-100%);
+    }
+    .sgm-sidebar.show {
+        transform: translateX(0);
+    }
+    .sgm-backdrop.show {
+        display: block;
+    }
+    .sgm-main {
+        margin-left: 0;
+    }
+    .sgm-content {
+        padding: 1rem;
+    }
+    .sgm-topbar {
+        padding: 0 1rem;
+    }
+}
