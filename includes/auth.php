@@ -13,14 +13,6 @@ if (!defined('SESSION_IDLE_TIMEOUT')) {
 }
 
 if (PHP_SAPI !== 'cli') {
-    if (!headers_sent()) {
-        header('X-Frame-Options: DENY');
-        header('X-Content-Type-Options: nosniff');
-        header('Referrer-Policy: strict-origin-when-cross-origin');
-        header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
-        header('Pragma: no-cache');
-    }
-
     if (session_status() === PHP_SESSION_NONE) {
         $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
             || ((int) ($_SERVER['SERVER_PORT'] ?? 80) === 443);
@@ -34,6 +26,15 @@ if (PHP_SAPI !== 'cli') {
             'samesite' => 'Lax',
         ]);
         session_start();
+    }
+
+    // Tetapkan 5 HTTP Security Headers setelah session_start() agar Cache-Control max-age=0 tidak tertimpa
+    if (!headers_sent()) {
+        header('X-Frame-Options: DENY');
+        header('X-Content-Type-Options: nosniff');
+        header('Referrer-Policy: strict-origin-when-cross-origin');
+        header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+        header('Pragma: no-cache');
     }
 
     // Idle session timeout: 30 menit (1800 detik)
