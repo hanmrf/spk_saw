@@ -33,7 +33,7 @@ if (!defined('PERIODE_AKTIF')) {
 
 // Konfigurasi Koneksi Database (Standar XAMPP Windows)
 if (!defined('DB_HOST')) {
-    define('DB_HOST', getenv('SPK_DB_HOST') ?: '127.0.0.1');
+    define('DB_HOST', getenv('SPK_DB_HOST') ?: 'localhost');
 }
 if (!defined('DB_PORT')) {
     define('DB_PORT', getenv('SPK_DB_PORT') ?: '3306');
