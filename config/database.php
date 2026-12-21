@@ -33,7 +33,7 @@ if (!defined('PERIODE_AKTIF')) {
 
 // Konfigurasi Koneksi Database (Standar XAMPP Windows)
 if (!defined('DB_HOST')) {
-    define('DB_HOST', getenv('SPK_DB_HOST') ?: '127.0.0.1');
+    define('DB_HOST', getenv('SPK_DB_HOST') ?: 'localhost');
 }
 if (!defined('DB_PORT')) {
     define('DB_PORT', getenv('SPK_DB_PORT') ?: '3306');
@@ -103,16 +103,16 @@ function getPDO(bool $withDatabase = true): PDO
         if (PHP_SAPI === 'cli') {
             throw $e;
         }
+        error_log('[SPK DB Connection Error] ' . $e->getMessage());
         http_response_code(500);
         echo '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Kesalahan Koneksi Database</title>'
             . '<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"></head>'
             . '<body class="bg-light d-flex align-items-center justify-content-center min-vh-100">'
             . '<div class="card shadow-sm border-0" style="max-width:560px;"><div class="card-body p-4">'
             . '<h5 class="text-danger fw-bold mb-2">Koneksi Database Gagal</h5>'
-            . '<p class="text-muted mb-3">Aplikasi tidak dapat terhubung ke server MySQL/MariaDB <code>'
-            . htmlspecialchars(DB_NAME, ENT_QUOTES, 'UTF-8') . '</code>.</p>'
+            . '<p class="text-muted mb-3">Aplikasi tidak dapat terhubung ke layanan basis data saat ini.</p>'
             . '<div class="alert alert-secondary small mb-3">Pastikan layanan <strong>MySQL</strong> di XAMPP Control Panel aktif dan database telah diimpor dari <code>database/db_spk_best_employee.sql</code>.</div>'
-            . '<small class="text-muted">Detail teknis: ' . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') . '</small>'
+            . '<small class="text-muted">Detail teknis kesalahan telah dicatat pada log server.</small>'
             . '</div></div></body></html>';
         exit;
     }
